@@ -79,3 +79,7 @@ java -Xmx6g -jar target/warehouse-gcexcel-server-demo-current.jar
 本示例在一个服务进程中只保留一个活动报表。新的初始化会使旧页面的会话失效；多用户场景需要独立的工作簿存储与会话管理。报价表在报表页只读，行数与结构固定。
 
 服务端完整重算、结果传输、浏览器回填均有开销，将计算移到服务端不等于浏览器无需内存。控制台分别记录 GcExcel 计算、服务端计算及响应写出、浏览器端到端耗时；端到端计时不包含随后绘制的全部帧。请按目标设备与数据规模评估，不能把小数据量结果直接推定为 50 万行性能。
+
+## 源码仓库
+
+https://github.com/qianbeichenchen/warehouse-gcexcel-server-demo
