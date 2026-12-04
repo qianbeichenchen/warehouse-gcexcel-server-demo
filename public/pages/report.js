@@ -2,18 +2,19 @@
   'use strict';
   const S = GC.Spread.Sheets;
   GC.Spread.Common.CultureManager.culture('zh-cn');
-  const spread = new S.Workbook(document.getElementById('ss'));
+  const D = S.Designer;
+  const designer = new D.Designer(document.getElementById('ss'), {
+    ribbon: [], sidePanels: [], quickAccessBar: [], contextMenu: []
+  });
+  const spread = designer.getWorkbook();
   window.spread = spread;
   const button = document.getElementById('generateReport');
   const rowInput = document.getElementById('rowCount');
   const status = document.getElementById('reportStatus');
-  const panel = document.getElementById('formulaEditor');
-  const formulaInput = document.getElementById('formulaInput');
-  const rangeArea = document.getElementById('rangeArea');
   const pending = new Map();
   const trackedSheets = new WeakSet();
   let schema, ready = false, calculated = false, busy = false, failedSession = false;
-  let sessionId = null, revision = 0, rows = 0, autoTimer, editorTarget, rangeSelector, insertion;
+  let sessionId = null, revision = 0, rows = 0, autoTimer, editorTarget;
 
   function configureWorkbook() {
     spread.options.calculationMode = S.CalculationMode.manual;
@@ -237,22 +238,38 @@
     }
   }
 
-  function closeEditor() {
-    if (rangeSelector) { rangeSelector.destroy(); rangeSelector = null; }
-    rangeArea.hidden = true; panel.hidden = true; editorTarget = null;
-    spread.refresh(); spread.focus(); scheduleCalculation();
-  }
+  const formulaDialog = 'serverColumnFormula';
   function openEditor(sheet, col) {
     const column = formulaColumn(sheet, col);
-    if (!column || busy || !calculated || failedSession) return;
+    if (!column || busy || editorTarget || !calculated || failedSession) return;
     clearTimeout(autoTimer);
-    if (editorTarget) closeEditor();
-    editorTarget = {sheet: sheet.name(), col};
-    panel.hidden = false;
-    document.getElementById('formulaTitle').textContent = sheet.name() + ' · ' + columnLabel(col) + ' 列 · ' + column.dataField;
-    formulaInput.value = column.formula;
-    formulaInput.focus(); formulaInput.setSelectionRange(0, formulaInput.value.length);
-    spread.refresh();
+    const target = {sheet: sheet.name(), col};
+    editorTarget = target;
+    D.registerTemplate(formulaDialog, {
+      title: '修改公式 · ' + sheet.name() + ' · ' + columnLabel(col) + ' 列',
+      content: [{type: 'FlexContainer', className: 'server-formula-content', children: [
+        {type: 'TextBlock', text: '整列公式（以第 2 行为基准）', margin: '0 0 8px 0'},
+        {type: 'RangeSelect', bindingPath: 'sourceFormula', title: '修改公式',
+          needSheetName: true, absoluteReference: false, needEqualSign: true,
+          margin: '0 0 8px 0'}
+      ]}]
+    });
+    designer.showDialog(formulaDialog, {sourceFormula: column.formula}, async result => {
+      if (!result) { editorTarget = null; spread.focus(); scheduleCalculation(); return; }
+      try {
+        await calculate({...target, formula: result.sourceFormula.trim()});
+      } catch (error) { reportError(error); }
+      finally { editorTarget = null; spread.focus(); scheduleCalculation(); }
+    }, error => {
+      editorTarget = null;
+      reportError(error);
+      scheduleCalculation();
+    }, result => {
+      const formula = result.sourceFormula?.trim() || '';
+      if (formula.startsWith('=') && formula.length > 1) return true;
+      D.showMessageBox('请输入以 = 开头的公式', '修改公式', D.MessageBoxIcon.warning);
+      return false;
+    });
   }
   const oldMenu = spread.contextMenu.onOpenMenu;
   spread.contextMenu.onOpenMenu = function (menuData, items, hitInfo, workbook) {
@@ -271,44 +288,6 @@
     return true;
   }});
 
-  document.getElementById('selectReference').onclick = () => {
-    insertion = {start: formulaInput.selectionStart, end: formulaInput.selectionEnd};
-    rangeArea.hidden = false;
-    spread.refresh();
-    if (rangeSelector) rangeSelector.destroy();
-    const host = document.getElementById('rangeInput');
-    host.value = '';
-    rangeSelector = new S.FormulaTextBox.FormulaTextBox(host, {rangeSelectMode: true, absoluteReference: false, needSheetName: true});
-    rangeSelector.workbook(spread);
-    host.focus();
-    rangeSelector.startSelectMode();
-  };
-  document.getElementById('insertReference').onclick = () => {
-    if (!rangeSelector) return;
-    rangeSelector.endSelectMode();
-    const reference = rangeSelector.text().replace(/^=/, '');
-    rangeSelector.destroy(); rangeSelector = null; rangeArea.hidden = true;
-    spread.refresh();
-    if (reference) formulaInput.setRangeText(reference, insertion.start, insertion.end, 'end');
-    formulaInput.focus();
-  };
-  panel.onsubmit = async event => {
-    event.preventDefault();
-    if (!editorTarget || busy) return;
-    const formula = formulaInput.value.trim();
-    if (!formula.startsWith('=') || formula.length < 2) { reportError(new Error('请输入以 = 开头的公式')); return; }
-    const change = {...editorTarget, formula};
-    try { if (await calculate(change)) closeEditor(); } catch (error) { reportError(error); }
-  };
-  // SpreadJS 在 document 上处理快捷键；独立编辑区须在捕获阶段隔离按键。
-  window.addEventListener('keydown', event => {
-    if (!panel.contains(event.target)) return;
-    event.stopPropagation();
-    if (event.key === 'Enter' && event.target === formulaInput && !event.isComposing) {
-      event.preventDefault(); panel.requestSubmit();
-    } else if (event.key === 'Escape') { event.preventDefault(); closeEditor(); }
-  }, true);
-  document.getElementById('cancelFormula').onclick = closeEditor;
   button.onclick = () => calculate().catch(reportError);
   document.getElementById('templatePage').onclick = () => { location.href = './template.html'; };
   window.addEventListener('resize', () => spread.refresh());
