@@ -1,0 +1,1134 @@
+{
+  "sheets": [
+    {
+      "name": "中通",
+      "columns": [
+        {
+          "col": 0,
+          "dataField": "订单编号",
+          "formula": null
+        },
+        {
+          "col": 1,
+          "dataField": "仓储单号",
+          "formula": null
+        },
+        {
+          "col": 2,
+          "dataField": "出库单号",
+          "formula": null
+        },
+        {
+          "col": 3,
+          "dataField": "原始单号",
+          "formula":null
+        },
+        {
+          "col": 4,
+          "dataField": "仓库",
+          "formula": null
+        },
+        {
+          "col": 5,
+          "dataField": "订单类型",
+          "formula": null
+        },
+        {
+          "col": 6,
+          "dataField": "平台下单时间",
+          "formula": null
+        },
+        {
+          "col": 7,
+          "dataField": "付款时间",
+          "formula": null
+        },
+        {
+          "col": 8,
+          "dataField": "超时罚款时间",
+          "formula": null
+        },
+        {
+          "col": 9,
+          "dataField": "状态",
+          "formula": null
+        },
+        {
+          "col": 10,
+          "dataField": "回传状态",
+          "formula": null
+        },
+        {
+          "col": 11,
+          "dataField": "回传错误信息",
+          "formula": null
+        },
+        {
+          "col": 12,
+          "dataField": "发货状态",
+          "formula": null
+        },
+        {
+          "col": 13,
+          "dataField": "冻结原因",
+          "formula": null
+        },
+        {
+          "col": 14,
+          "dataField": "分拣序号",
+          "formula": null
+        },
+        {
+          "col": 15,
+          "dataField": "制单人",
+          "formula": null
+        },
+        {
+          "col": 16,
+          "dataField": "货品数量",
+          "formula": null
+        },
+        {
+          "col": 17,
+          "dataField": "货品种类",
+          "formula": null
+        },
+        {
+          "col": 18,
+          "dataField": "标记名称",
+          "formula": null
+        },
+        {
+          "col": 19,
+          "dataField": "包裹数",
+          "formula": null
+        },
+        {
+          "col": 20,
+          "dataField": "客户网名",
+          "formula": null
+        },
+        {
+          "col": 21,
+          "dataField": "买家留言",
+          "formula": null
+        },
+        {
+          "col": 22,
+          "dataField": "打印备注",
+          "formula": null
+        },
+        {
+          "col": 23,
+          "dataField": "客服备注",
+          "formula": null
+        },
+        {
+          "col": 24,
+          "dataField": "省市区",
+          "formula": null
+        },
+        {
+          "col": 25,
+          "dataField": "收件人地址",
+          "formula": null
+        },
+        {
+          "col": 26,
+          "dataField": "收件人固话",
+          "formula": null
+        },
+        {
+          "col": 27,
+          "dataField": "证件号",
+          "formula": null
+        },
+        {
+          "col": 28,
+          "dataField": "支付流水号",
+          "formula": null
+        },
+        {
+          "col": 29,
+          "dataField": "邮编",
+          "formula": null
+        },
+        {
+          "col": 30,
+          "dataField": "物流公司",
+          "formula": null
+        },
+        {
+          "col": 31,
+          "dataField": "订单总金额",
+          "formula": null
+        },
+        {
+          "col": 32,
+          "dataField": "体积",
+          "formula": null
+        },
+        {
+          "col": 33,
+          "dataField": "已付金额",
+          "formula": null
+        },
+        {
+          "col": 34,
+          "dataField": "COD金额",
+          "formula": null
+        },
+        {
+          "col": 35,
+          "dataField": "发票类型",
+          "formula": null
+        },
+        {
+          "col": 36,
+          "dataField": "打包积分",
+          "formula": null
+        },
+        {
+          "col": 37,
+          "dataField": "拣货积分",
+          "formula": null
+        },
+        {
+          "col": 38,
+          "dataField": "验货积分",
+          "formula": null
+        },
+        {
+          "col": 39,
+          "dataField": "审单员",
+          "formula": null
+        },
+        {
+          "col": 40,
+          "dataField": "打单员",
+          "formula": null
+        },
+        {
+          "col": 41,
+          "dataField": "拣货员",
+          "formula": null
+        },
+        {
+          "col": 42,
+          "dataField": "打包员",
+          "formula": null
+        },
+        {
+          "col": 43,
+          "dataField": "分拣员",
+          "formula": null
+        },
+        {
+          "col": 44,
+          "dataField": "验货员",
+          "formula": null
+        },
+        {
+          "col": 45,
+          "dataField": "检视员",
+          "formula": null
+        },
+        {
+          "col": 46,
+          "dataField": "发货员",
+          "formula": null
+        },
+        {
+          "col": 47,
+          "dataField": "单据类型",
+          "formula": null
+        },
+        {
+          "col": 48,
+          "dataField": "打印批次",
+          "formula": null
+        },
+        {
+          "col": 49,
+          "dataField": "物流单号",
+          "formula": null
+        },
+        {
+          "col": 50,
+          "dataField": "分拣单号",
+          "formula": null
+        },
+        {
+          "col": 51,
+          "dataField": "l",
+          "formula": null
+        },
+        {
+          "col": 52,
+          "dataField": "签出人",
+          "formula": null
+        },
+        {
+          "col": 53,
+          "dataField": "包装",
+          "formula": null
+        },
+        {
+          "col": 54,
+          "dataField": "物流单打印状态",
+          "formula": null
+        },
+        {
+          "col": 55,
+          "dataField": "发货单打印状态",
+          "formula": null
+        },
+        {
+          "col": 56,
+          "dataField": "分拣单打印状态",
+          "formula": null
+        },
+        {
+          "col": 57,
+          "dataField": "货位分组",
+          "formula": null
+        },
+        {
+          "col": 58,
+          "dataField": "审核时间",
+          "formula": null
+        },
+        {
+          "col": 59,
+          "dataField": "收货份",
+          "formula": "=LEFT(Y2,2)"
+        },
+        {
+          "col": 60,
+          "dataField": "重量_KG",
+          "formula": null
+        },
+        {
+          "col": 61,
+          "dataField": "PC",
+          "formula": "=Q2-BP2-BQ2-BR2"
+        },
+        {
+          "col": 62,
+          "dataField": "重量_KG_2",
+          "formula": "=BI2"
+        },
+        {
+          "col": 63,
+          "dataField": "快递费用",
+          "formula": "=IF(BK2<0.3,VLOOKUP(中通!BH2,中通报价!$C$3:$D$33,2,0),IF(中通!BK2<0.5,VLOOKUP(中通!BH2,中通报价!$C$3:$E$33,3,0),IF(中通!BK2<1,VLOOKUP(BH2,中通报价!$C$3:$F$33,4,0),IF(中通!BK2<2,VLOOKUP(BH2,中通报价!$C$3:$G$33,5,0),IF(中通!BK2<3,VLOOKUP(中通!BH2,中通报价!$C$3:$H$33,6,0),VLOOKUP(中通!BH2,中通报价!$C$3:$I$33,7,0)+(ROUND(中通!BK2,0)-1)*VLOOKUP(中通!BH2,中通报价!$C$3:$J$33,8,0))))))"
+        },
+        {
+          "col": 64,
+          "dataField": "快递处理费",
+          "formula": "=IF(BJ2<=8,1,1+(BJ2-8)*0.1)"
+        },
+        {
+          "col": 65,
+          "dataField": "春节不打烊快递费",
+          "formula": null
+        },
+        {
+          "col": 66,
+          "dataField": "春节不打烊操作费",
+          "formula": null
+        },
+        {
+          "col": 67,
+          "dataField": "纸箱数据",
+          "formula": null
+        },
+        {
+          "col": 68,
+          "dataField": "胶圈数据_黑白",
+          "formula": null
+        },
+        {
+          "col": 69,
+          "dataField": "胶圈数据新白",
+          "formula": null
+        },
+        {
+          "col": 70,
+          "dataField": "泡澡桶",
+          "formula": null
+        }
+      ]
+    },
+    {
+      "name": "韵达",
+      "columns": [
+        {
+          "col": 0,
+          "dataField": "货主",
+          "formula": null
+        },
+        {
+          "col": 1,
+          "dataField": "订单编号",
+          "formula": null
+        },
+        {
+          "col": 2,
+          "dataField": "仓储单号",
+          "formula": null
+        },
+        {
+          "col": 3,
+          "dataField": "出库单号",
+          "formula": null
+        },
+        {
+          "col": 4,
+          "dataField": "原始单号",
+          "formula": null
+        },
+        {
+          "col": 5,
+          "dataField": "仓库",
+          "formula": null
+        },
+        {
+          "col": 6,
+          "dataField": "店铺",
+          "formula": null
+        },
+        {
+          "col": 7,
+          "dataField": "订单类型",
+          "formula": null
+        },
+        {
+          "col": 8,
+          "dataField": "平台下单时间",
+          "formula": null
+        },
+        {
+          "col": 9,
+          "dataField": "付款时间",
+          "formula": null
+        },
+        {
+          "col": 10,
+          "dataField": "超时罚款时间",
+          "formula": null
+        },
+        {
+          "col": 11,
+          "dataField": "状态",
+          "formula": null
+        },
+        {
+          "col": 12,
+          "dataField": "回传状态",
+          "formula": null
+        },
+        {
+          "col": 13,
+          "dataField": "回传错误信息",
+          "formula": null
+        },
+        {
+          "col": 14,
+          "dataField": "发货状态",
+          "formula": null
+        },
+        {
+          "col": 15,
+          "dataField": "冻结原因",
+          "formula": null
+        },
+        {
+          "col": 16,
+          "dataField": "分拣序号",
+          "formula": null
+        },
+        {
+          "col": 17,
+          "dataField": "制单人",
+          "formula": null
+        },
+        {
+          "col": 18,
+          "dataField": "货品数量",
+          "formula": null
+        },
+        {
+          "col": 19,
+          "dataField": "货品种类",
+          "formula": null
+        },
+        {
+          "col": 20,
+          "dataField": "标记名称",
+          "formula": null
+        },
+        {
+          "col": 21,
+          "dataField": "包裹数",
+          "formula": null
+        },
+        {
+          "col": 22,
+          "dataField": "客户网名",
+          "formula": null
+        },
+        {
+          "col": 23,
+          "dataField": "买家留言",
+          "formula": null
+        },
+        {
+          "col": 24,
+          "dataField": "打印备注",
+          "formula": null
+        },
+        {
+          "col": 25,
+          "dataField": "客服备注",
+          "formula": null
+        },
+        {
+          "col": 26,
+          "dataField": "收件人",
+          "formula": null
+        },
+        {
+          "col": 27,
+          "dataField": "省市区",
+          "formula": null
+        },
+        {
+          "col": 28,
+          "dataField": "收件人地址",
+          "formula": null
+        },
+        {
+          "col": 29,
+          "dataField": "收件人手机号",
+          "formula": null
+        },
+        {
+          "col": 30,
+          "dataField": "收件人固话",
+          "formula": null
+        },
+        {
+          "col": 31,
+          "dataField": "证件号",
+          "formula": null
+        },
+        {
+          "col": 32,
+          "dataField": "支付流水号",
+          "formula": null
+        },
+        {
+          "col": 33,
+          "dataField": "邮编",
+          "formula": null
+        },
+        {
+          "col": 34,
+          "dataField": "物流公司",
+          "formula": null
+        },
+        {
+          "col": 35,
+          "dataField": "订单总金额",
+          "formula": null
+        },
+        {
+          "col": 36,
+          "dataField": "体积",
+          "formula": null
+        },
+        {
+          "col": 37,
+          "dataField": "已付金额",
+          "formula": null
+        },
+        {
+          "col": 38,
+          "dataField": "COD金额",
+          "formula": null
+        },
+        {
+          "col": 39,
+          "dataField": "发票类型",
+          "formula": null
+        },
+        {
+          "col": 40,
+          "dataField": "打包积分",
+          "formula": null
+        },
+        {
+          "col": 41,
+          "dataField": "拣货积分",
+          "formula": null
+        },
+        {
+          "col": 42,
+          "dataField": "验货积分",
+          "formula": null
+        },
+        {
+          "col": 43,
+          "dataField": "审单员",
+          "formula": null
+        },
+        {
+          "col": 44,
+          "dataField": "打单员",
+          "formula": null
+        },
+        {
+          "col": 45,
+          "dataField": "拣货员",
+          "formula": null
+        },
+        {
+          "col": 46,
+          "dataField": "打包员",
+          "formula": null
+        },
+        {
+          "col": 47,
+          "dataField": "分拣员",
+          "formula": null
+        },
+        {
+          "col": 48,
+          "dataField": "验货员",
+          "formula": null
+        },
+        {
+          "col": 49,
+          "dataField": "检视员",
+          "formula": null
+        },
+        {
+          "col": 50,
+          "dataField": "发货员",
+          "formula": null
+        },
+        {
+          "col": 51,
+          "dataField": "单据类型",
+          "formula": null
+        },
+        {
+          "col": 52,
+          "dataField": "打印批次",
+          "formula": null
+        },
+        {
+          "col": 53,
+          "dataField": "物流单号",
+          "formula": null
+        },
+        {
+          "col": 54,
+          "dataField": "分拣单号",
+          "formula": null
+        },
+        {
+          "col": 55,
+          "dataField": "发货时间",
+          "formula": null
+        },
+        {
+          "col": 56,
+          "dataField": "签出人",
+          "formula": null
+        },
+        {
+          "col": 57,
+          "dataField": "包装",
+          "formula": null
+        },
+        {
+          "col": 58,
+          "dataField": "物流单打印状态",
+          "formula": null
+        },
+        {
+          "col": 59,
+          "dataField": "发货单打印状态",
+          "formula": null
+        },
+        {
+          "col": 60,
+          "dataField": "分拣单打印状态",
+          "formula": null
+        },
+        {
+          "col": 61,
+          "dataField": "货位分组",
+          "formula": null
+        },
+        {
+          "col": 62,
+          "dataField": "审核时间",
+          "formula": null
+        },
+        {
+          "col": 63,
+          "dataField": "收货份",
+          "formula": "=LEFT(AB2,2)"
+        },
+        {
+          "col": 64,
+          "dataField": "重量_KG",
+          "formula": null
+        },
+        {
+          "col": 65,
+          "dataField": "PC",
+          "formula": "=S2-BT2-BU2-BV2"
+        },
+        {
+          "col": 66,
+          "dataField": "重量_KG_2",
+          "formula": "=BM2"
+        },
+        {
+          "col": 67,
+          "dataField": "快递费用",
+          "formula": "=IF(BM2<0.5,VLOOKUP(BL2,韵达快递报价!A:B,2,0),IF(BM2<1,VLOOKUP(BL2,韵达快递报价!A:C,3,0),IF(BM2<2,VLOOKUP(BL2,韵达快递报价!A:D,4,0),IF(BM2<3,VLOOKUP(BL2,韵达快递报价!A:E,5,0),VLOOKUP(BL2,韵达快递报价!A:F,6,0)+(ROUNDUP(韵达!BM2,0)-1)*VLOOKUP(韵达!BL2,韵达快递报价!A:G,7,0)))))"
+        },
+        {
+          "col": 68,
+          "dataField": "快递处理费",
+          "formula": "=IF(BN2<=8,1,1+(BN2-8)*0.1)"
+        },
+        {
+          "col": 69,
+          "dataField": "春节不打烊快递费",
+          "formula": null
+        },
+        {
+          "col": 70,
+          "dataField": "春节不打烊操作费",
+          "formula": null
+        },
+        {
+          "col": 71,
+          "dataField": "纸箱数据",
+          "formula": null
+        },
+        {
+          "col": 72,
+          "dataField": "胶圈数据_黑白",
+          "formula": null
+        },
+        {
+          "col": 73,
+          "dataField": "胶圈数据新白",
+          "formula": null
+        },
+        {
+          "col": 74,
+          "dataField": "泡澡桶",
+          "formula": null
+        },
+        {
+          "col": 75,
+          "dataField": "colBX",
+          "formula": null
+        }
+      ]
+    },
+    {
+      "name": "顺丰",
+      "columns": [
+        {
+          "col": 0,
+          "dataField": "货主",
+          "formula": null
+        },
+        {
+          "col": 1,
+          "dataField": "订单编号",
+          "formula": null
+        },
+        {
+          "col": 2,
+          "dataField": "仓储单号",
+          "formula": null
+        },
+        {
+          "col": 3,
+          "dataField": "出库单号",
+          "formula": null
+        },
+        {
+          "col": 4,
+          "dataField": "原始单号",
+          "formula": null
+        },
+        {
+          "col": 5,
+          "dataField": "仓库",
+          "formula": null
+        },
+        {
+          "col": 6,
+          "dataField": "店铺",
+          "formula": null
+        },
+        {
+          "col": 7,
+          "dataField": "订单类型",
+          "formula": null
+        },
+        {
+          "col": 8,
+          "dataField": "平台下单时间",
+          "formula": null
+        },
+        {
+          "col": 9,
+          "dataField": "付款时间",
+          "formula": null
+        },
+        {
+          "col": 10,
+          "dataField": "超时罚款时间",
+          "formula": null
+        },
+        {
+          "col": 11,
+          "dataField": "状态",
+          "formula": null
+        },
+        {
+          "col": 12,
+          "dataField": "回传状态",
+          "formula": null
+        },
+        {
+          "col": 13,
+          "dataField": "回传错误信息",
+          "formula": null
+        },
+        {
+          "col": 14,
+          "dataField": "发货状态",
+          "formula": null
+        },
+        {
+          "col": 15,
+          "dataField": "冻结原因",
+          "formula": null
+        },
+        {
+          "col": 16,
+          "dataField": "分拣序号",
+          "formula": null
+        },
+        {
+          "col": 17,
+          "dataField": "制单人",
+          "formula": null
+        },
+        {
+          "col": 18,
+          "dataField": "货品数量",
+          "formula": null
+        },
+        {
+          "col": 19,
+          "dataField": "货品种类",
+          "formula": null
+        },
+        {
+          "col": 20,
+          "dataField": "标记名称",
+          "formula": null
+        },
+        {
+          "col": 21,
+          "dataField": "包裹数",
+          "formula": null
+        },
+        {
+          "col": 22,
+          "dataField": "客户网名",
+          "formula": null
+        },
+        {
+          "col": 23,
+          "dataField": "买家留言",
+          "formula": null
+        },
+        {
+          "col": 24,
+          "dataField": "打印备注",
+          "formula": null
+        },
+        {
+          "col": 25,
+          "dataField": "客服备注",
+          "formula": null
+        },
+        {
+          "col": 26,
+          "dataField": "收件人",
+          "formula": null
+        },
+        {
+          "col": 27,
+          "dataField": "省市区",
+          "formula": null
+        },
+        {
+          "col": 28,
+          "dataField": "收件人地址",
+          "formula": null
+        },
+        {
+          "col": 29,
+          "dataField": "收件人手机号",
+          "formula": null
+        },
+        {
+          "col": 30,
+          "dataField": "收件人固话",
+          "formula": null
+        },
+        {
+          "col": 31,
+          "dataField": "证件号",
+          "formula": null
+        },
+        {
+          "col": 32,
+          "dataField": "支付流水号",
+          "formula": null
+        },
+        {
+          "col": 33,
+          "dataField": "邮编",
+          "formula": null
+        },
+        {
+          "col": 34,
+          "dataField": "物流公司",
+          "formula": null
+        },
+        {
+          "col": 35,
+          "dataField": "订单总金额",
+          "formula": null
+        },
+        {
+          "col": 36,
+          "dataField": "体积",
+          "formula": null
+        },
+        {
+          "col": 37,
+          "dataField": "已付金额",
+          "formula": null
+        },
+        {
+          "col": 38,
+          "dataField": "COD金额",
+          "formula": null
+        },
+        {
+          "col": 39,
+          "dataField": "发票类型",
+          "formula": null
+        },
+        {
+          "col": 40,
+          "dataField": "打包积分",
+          "formula": null
+        },
+        {
+          "col": 41,
+          "dataField": "拣货积分",
+          "formula": null
+        },
+        {
+          "col": 42,
+          "dataField": "验货积分",
+          "formula": null
+        },
+        {
+          "col": 43,
+          "dataField": "审单员",
+          "formula": null
+        },
+        {
+          "col": 44,
+          "dataField": "打单员",
+          "formula": null
+        },
+        {
+          "col": 45,
+          "dataField": "拣货员",
+          "formula": null
+        },
+        {
+          "col": 46,
+          "dataField": "打包员",
+          "formula": null
+        },
+        {
+          "col": 47,
+          "dataField": "分拣员",
+          "formula": null
+        },
+        {
+          "col": 48,
+          "dataField": "验货员",
+          "formula": null
+        },
+        {
+          "col": 49,
+          "dataField": "检视员",
+          "formula": null
+        },
+        {
+          "col": 50,
+          "dataField": "发货员",
+          "formula": null
+        },
+        {
+          "col": 51,
+          "dataField": "单据类型",
+          "formula": null
+        },
+        {
+          "col": 52,
+          "dataField": "打印批次",
+          "formula": null
+        },
+        {
+          "col": 53,
+          "dataField": "物流单号",
+          "formula": null
+        },
+        {
+          "col": 54,
+          "dataField": "分拣单号",
+          "formula": null
+        },
+        {
+          "col": 55,
+          "dataField": "发货时间",
+          "formula": null
+        },
+        {
+          "col": 56,
+          "dataField": "签出人",
+          "formula": null
+        },
+        {
+          "col": 57,
+          "dataField": "包装",
+          "formula": null
+        },
+        {
+          "col": 58,
+          "dataField": "物流单打印状态",
+          "formula": null
+        },
+        {
+          "col": 59,
+          "dataField": "发货单打印状态",
+          "formula": null
+        },
+        {
+          "col": 60,
+          "dataField": "分拣单打印状态",
+          "formula": null
+        },
+        {
+          "col": 61,
+          "dataField": "货位分组",
+          "formula": null
+        },
+        {
+          "col": 62,
+          "dataField": "审核时间",
+          "formula": null
+        },
+        {
+          "col": 63,
+          "dataField": "收货份",
+          "formula": "=LEFT(AB2,2)"
+        },
+        {
+          "col": 64,
+          "dataField": "重量_KG",
+          "formula": null
+        },
+        {
+          "col": 65,
+          "dataField": "PC",
+          "formula": "=S2-BT2-BU2-BV2"
+        },
+        {
+          "col": 66,
+          "dataField": "重量_KG_2",
+          "formula": "=BM2"
+        },
+        {
+          "col": 67,
+          "dataField": "快递费用",
+          "formula": "=IF(BO2<1,VLOOKUP(BL2,顺丰报价!A:B,2,0),VLOOKUP(BL2,顺丰报价!A:B,2,0)+(ROUNDUP(BO2,0)-1)*VLOOKUP(BL2,顺丰报价!A:C,3,0))"
+        },
+        {
+          "col": 68,
+          "dataField": "快递处理费",
+          "formula": "=IF(BN2<=8,1,1+(BN2-8)*0.1)"
+        },
+        {
+          "col": 69,
+          "dataField": "春节不打烊快递费",
+          "formula": null
+        },
+        {
+          "col": 70,
+          "dataField": "春节不打烊操作费",
+          "formula": null
+        },
+        {
+          "col": 71,
+          "dataField": "纸箱数据",
+          "formula": null
+        },
+        {
+          "col": 72,
+          "dataField": "胶圈数据_黑白",
+          "formula": null
+        },
+        {
+          "col": 73,
+          "dataField": "胶圈数据新白",
+          "formula": null
+        },
+        {
+          "col": 74,
+          "dataField": "泡澡桶",
+          "formula": null
+        },
+        {
+          "col": 75,
+          "dataField": "colBX",
+          "formula": null
+        }
+      ]
+    }
+  ]
+}

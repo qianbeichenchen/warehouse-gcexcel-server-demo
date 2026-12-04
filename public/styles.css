@@ -1,0 +1,20 @@
+html, body { height: 100%; margin: 0; font: 13px "Microsoft YaHei", Arial, sans-serif; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.toolbar, nav, #toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; flex: none; }
+button { padding: 6px 12px; cursor: pointer; }
+.toolbar input[type="number"] { width: 100px; padding: 5px 6px; }
+.spread-host, #ss, #page, #designer, #spread-host, #host, #memory-host { flex: 1; min-height: 0; min-width: 0; }
+.workbooks { flex: 1; min-height: 0; display: flex; }
+.workbooks > div { flex: 1; min-width: 0; }
+#calculationOverlay { display: none; position: fixed; inset: 0; z-index: 20; align-items: center; justify-content: center; gap: 10px; background: rgb(255 255 255 / 72%); color: #222; font-size: 14px; }
+.calculating #calculationOverlay { display: flex; }
+.spinner { width: 18px; height: 18px; border: 2px solid #c8c8c8; border-top-color: #2672ec; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+[hidden] { display: none !important; }
+#formulaEditor { flex: none; padding: 10px 12px; border-top: 1px solid #d8dee8; border-bottom: 1px solid #d8dee8; background: #f5f8fc; }
+#formulaEditor strong, #formulaEditor > label { display: block; margin-bottom: 6px; }
+.formula-line { display: flex; gap: 8px; align-items: center; }
+#formulaInput { flex: 1; min-width: 200px; padding: 8px; font: 14px Consolas, monospace; }
+#rangeArea { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+#rangeInput { width: 420px; padding: 7px; }

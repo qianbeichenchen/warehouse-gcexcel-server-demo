@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GcExcel 服务端报表 · 仓储账单</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b7de9'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../node_modules/@grapecity-software/spread-sheets/styles/gc.spread.sheets.excel2013white.css" />
+    <link rel="stylesheet" href="../styles.css" />
+
+</head>
+  <body>
+<div class="toolbar">
+  <label for="rowCount">每表行数</label>
+  <input id="rowCount" type="number" min="1" max="500000" step="1" value="500000" />
+  <button id="generateReport">公式计算</button>
+  <span id="reportStatus" role="status" aria-live="polite"></span>
+  <button id="templatePage">模板页面</button>
+</div>
+<form id="formulaEditor" hidden>
+  <strong id="formulaTitle"></strong>
+  <label for="formulaInput">整列公式（以第 2 行为基准）</label>
+  <div class="formula-line"><input id="formulaInput" autocomplete="off" spellcheck="false" aria-label="整列公式" /><button type="button" id="selectReference">选择引用区域</button><button type="submit">计算（Enter）</button><button type="button" id="cancelFormula">取消</button></div>
+  <div id="rangeArea" hidden><label for="rangeInput">拖选引用区域</label><input id="rangeInput" aria-label="引用区域" /><button type="button" id="insertReference">插入引用</button></div>
+</form>
+<div id="ss"></div>
+<div id="calculationOverlay" role="status" aria-live="polite"><span class="spinner"></span><span>正在进行服务端公式计算…</span></div>
+<script src="../node_modules/@grapecity-software/spread-sheets/dist/gc.spread.sheets.all.min.js"></script>
+<script src="../node_modules/@grapecity-software/spread-sheets-io/dist/gc.spread.sheets.io.min.js"></script>
+<script src="../node_modules/@grapecity-software/spread-sheets-resources-zh/dist/gc.spread.sheets.resources.zh.min.js"></script>
+<script src="./report.js?v=20261204-server-formula"></script>
+</body>
+</html>

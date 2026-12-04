@@ -1,0 +1,14 @@
+node_modules/
+target/
+.local/
+tools/
+.env
+.env.*
+*.log
+*.zip
+*.pem
+*.key
+public/templates/template.sjs
+public/templates/template.xlsx
+public/templates/template-lite.xlsx
+public/shared/*_old.json
