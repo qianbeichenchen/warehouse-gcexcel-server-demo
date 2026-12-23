@@ -7,11 +7,13 @@ import com.grapecity.documents.excel.IRange;
 import com.grapecity.documents.excel.ITable;
 import com.grapecity.documents.excel.IWorksheet;
 import com.grapecity.documents.excel.OpenFileFormat;
+import com.grapecity.documents.excel.SaveFileFormat;
 import com.grapecity.documents.excel.Workbook;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,6 +23,13 @@ import java.util.UUID;
 import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,6 +39,7 @@ public class ReportController {
     private static final Logger log = LoggerFactory.getLogger(ReportController.class);
     private static final Path TEMPLATE = Path.of("public", "templates", "demo.sjs");
     private static final Path SCHEMA = Path.of("public", "shared", "warehouse-schema.json");
+    private static final Path EXPORTS = Path.of(".local", "exports");
     private static final int BATCH_SIZE = 2000;
     private final ObjectMapper mapper;
     private Workbook activeWorkbook;
@@ -123,6 +133,42 @@ public class ReportController {
             writeLine(output, Map.of("type", "error", "resetRequired", mutated,
                     "message", error.getMessage() == null ? "服务端计算失败" : error.getMessage()));
         }
+    }
+
+    @PostMapping("/api/report/export")
+    public synchronized ResponseEntity<Map<String, String>> export(@RequestBody ExportRequest request) throws IOException {
+        if (activeWorkbook == null || !sessionId.equals(request.sessionId())
+                || request.revision() != revision || request.rows() != activeRows) {
+            return ResponseEntity.status(409).body(Map.of("message", "工作簿会话已失效，请刷新页面重新初始化"));
+        }
+        long started = System.nanoTime();
+        Files.createDirectories(EXPORTS);
+        String id = UUID.randomUUID().toString();
+        Path temporary = EXPORTS.resolve(id + ".part");
+        Path file = EXPORTS.resolve(id + ".xlsx");
+        try {
+            activeWorkbook.save(temporary.toString(), SaveFileFormat.Xlsx);
+            Files.move(temporary, file);
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+        log.info("GcExcel 导出 rows={}, revision={}, 保存={} ms, file={}", activeRows, revision, elapsed(started), file);
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").body(Map.of(
+                "downloadUrl", "/api/report/exports/" + id,
+                "fileName", "仓储账单.xlsx"));
+    }
+
+    @GetMapping("/api/report/exports/{id}")
+    public ResponseEntity<FileSystemResource> download(@PathVariable UUID id) throws IOException {
+        Path file = EXPORTS.resolve(id + ".xlsx");
+        if (!Files.isRegularFile(file)) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .contentLength(Files.size(file))
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename("仓储账单.xlsx", StandardCharsets.UTF_8).build().toString())
+                .body(new FileSystemResource(file));
     }
 
     private void initialize(int rows) throws IOException {
@@ -254,6 +300,7 @@ public class ReportController {
     private record Field(String name, boolean numeric) {}
     public record CellChange(String sheet, int row, int col, Object value) {}
     public record FormulaChange(String sheet, int col, String formula) {}
+    public record ExportRequest(String sessionId, long revision, int rows) {}
     public record CalculationRequest(String sessionId, long revision, int rows, List<CellChange> changes, FormulaChange formulaChange) {}
     public record ColumnResult(int col, List<Object> values) {}
     public record ResultBatch(String type, String sheet, int startRow, List<ColumnResult> columns) {}

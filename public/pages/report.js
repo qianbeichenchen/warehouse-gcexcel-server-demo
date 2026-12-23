@@ -10,6 +10,7 @@
   window.spread = spread;
   const button = document.getElementById('generateReport');
   const exportButton = document.getElementById('exportExcel');
+  const exportLink = document.getElementById('exportDownload');
   const rowInput = document.getElementById('rowCount');
   const status = document.getElementById('reportStatus');
   const pending = new Map();
@@ -294,21 +295,23 @@
   exportButton.onclick = async () => {
     if (!calculated || busy || editorTarget || failedSession) return;
     if (!spread.getActiveSheet().endEdit()) return;
+    exportLink.hidden = true;
     try {
       if (!await calculate()) return;
       busy = true;
       button.disabled = exportButton.disabled = true;
-      await new Promise((resolve, reject) => spread.export(blob => {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = '仓储账单-' + rows + '行.xlsx';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-        resolve();
-      }, reject, {fileType: S.FileType.excel, includeBindingSource: true}));
+      status.textContent = '正在服务端生成 Excel…';
+      const response = await fetch('/api/report/export', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({sessionId, revision, rows})});
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.message || '导出失败：HTTP ' + response.status);
+      }
+      const result = await response.json();
+      exportLink.href = result.downloadUrl;
+      exportLink.download = result.fileName;
+      exportLink.hidden = false;
+      status.textContent = 'Excel 已生成，请点击下载链接';
     } catch (error) { reportError(error); }
     finally {
       busy = false;

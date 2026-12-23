@@ -41,7 +41,9 @@ java -Xmx6g -jar target/warehouse-gcexcel-server-demo-current.jar
 3. 在计算列的数据格或列头上右键，选择“修改公式”。内置 `RangeSelect` 对话框回显整列公式，始终以 Excel 第 2 行为基准。
 4. 在对话框中直接修改公式，按 Enter 或“确定”提交；Esc、“取消”或关闭按钮放弃。需要选择引用时，点击输入框右侧的选区图标，在工作表中拖选区域；按 Enter 返回公式对话框，完成公式后再次确认提交。选区会生成相对引用，也可手工使用 `$` 设置绝对引用。
 5. 修改作用于该列全部数据行。相对引用随行调整，绝对引用保持不变；例如将中通 BJ 列设为 `=Q2*2`，下一行按 `=Q3*2` 计算。
-6. 计算完成后点击“导出 Excel”，通过 Sheets IO 下载当前工作簿的 `.xlsx` 文件，包含绑定数据、服务端计算结果和现有表格结构；有待提交的修改时先完成重算。导出文件保留工作表保护，如 Excel 中无法筛选，请先在“审阅”中取消工作表保护（未设密码），再测试筛选。
+6. 计算完成后点击“导出 Excel”。有待提交的修改时先完成重算，再由 GcExcel 将当前完整工作簿保存到服务端项目目录下的 `.local/exports/`，包含基础数据、公式、计算结果和表格结构。生成完成后点击页面上的“下载 Excel”链接，在 Excel 中测试筛选。生成接口只返回下载地址，浏览器 JavaScript 不生成 XLSX、不接收文件 Blob。
+
+每次导出生成一个独立文件，链接对应导出时的快照；后续编辑后请重新导出。文件保留在服务端本地，Demo 不自动清理；删除 `.local/exports/` 中不再需要的文件即可释放磁盘空间，相应下载链接随之失效。本机运行时，也可直接打开该目录中的 `.xlsx` 文件。
 
 计算列只允许通过上述右键入口修改公式，不能双击、键入、删除或粘贴覆盖结果。普通输入格也不接受直接输入公式。公式修改仅对当前服务端会话生效，刷新并初始化后恢复模板配置。
 
@@ -55,13 +57,14 @@ java -Xmx6g -jar target/warehouse-gcexcel-server-demo-current.jar
 - 每次提交由 GcExcel 对工作簿标脏并完整重算，支持修改后的跨行、跨表依赖；当前没有实现按依赖缩小重算范围。
 - `POST /api/report/calculate` 以 NDJSON 返回元数据、每张表每 2000 行的公式结果和完成标记。前端逐块调用 `setArray`，避免一次解析、复制全部结果。
 - 输入变更、公式修改使用同一串行请求流程，并校验会话和版本。公式语法校验失败保留原公式；计算中断或结果接收不完整时，需要刷新重新初始化。
+- `POST /api/report/export` 校验会话、版本与行数，和计算接口共用工作簿锁，调用 `Workbook.save(文件路径, SaveFileFormat.Xlsx)` 保存后返回 JSON 下载地址。`GET /api/report/exports/{id}` 仅在点击下载链接时读取已保存文件。
 
 ## 源码入口
 
 | 文件 | 用途 |
 | --- | --- |
-| `public/pages/report.js` | 数据绑定、编辑保护、右键菜单、`registerTemplate` / `showDialog` / `RangeSelect`、自动提交与结果回填 |
-| `src/main/java/demo/warehouse/ReportController.java` | 会话校验、公式解析、GcExcel 计算及分块响应 |
+| `public/pages/report.js` | 数据绑定、编辑保护、右键菜单、`registerTemplate` / `showDialog` / `RangeSelect`、自动提交与结果回填、导出请求与下载链接 |
+| `src/main/java/demo/warehouse/ReportController.java` | 会话校验、公式解析、GcExcel 计算及分块响应、本地保存与文件下载 |
 | `public/shared/warehouse-schema.json` | 业务字段与计算列配置 |
 | `public/templates/demo.sjs` | 可直接使用的最小演示模板 |
 | `public/templates/demo.xlsx` | 模板配置页的 Excel 输入 |
@@ -72,6 +75,8 @@ java -Xmx6g -jar target/warehouse-gcexcel-server-demo-current.jar
 已在 2001 行数据下验证首次初始化、分块回填、基础数据自动重算、整列相对引用、绝对跨行引用、跨表依赖、无效公式后的继续编辑、区域拖选、Esc 取消、计算列直接编辑拦截，以及相隔 1920 行的基础数据互不影响。
 
 本版内置 `RangeSelect` 在 2001 行数据下验证公式回显、回车提交、区域选择后返回并编辑公式、取消、错误后重新编辑、计算列保护及关闭对话框后的基础数据自动重算。
+
+服务端导出在三张表各 2001 行数据下验证本地保存、链接下载、公式和结果值、Table 筛选结构及修改后重算再导出；尚未验证各 500000 行时的导出耗时与内存占用。
 
 ## 大数据量实测
 
