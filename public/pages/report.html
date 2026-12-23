@@ -15,6 +15,7 @@
   <label for="rowCount">每表行数</label>
   <input id="rowCount" type="number" min="1" max="500000" step="1" value="500000" />
   <button id="generateReport">公式计算</button>
+  <button id="exportExcel" disabled>导出 Excel</button>
   <span id="reportStatus" role="status" aria-live="polite"></span>
   <button id="templatePage">模板页面</button>
 </div>
@@ -28,6 +29,6 @@
 <script src="../node_modules/@grapecity-software/spread-sheets-resources-zh/dist/gc.spread.sheets.resources.zh.min.js"></script>
 <script src="../node_modules/@grapecity-software/spread-sheets-designer-resources-cn/dist/gc.spread.sheets.designer.resource.cn.min.js"></script>
 <script src="../node_modules/@grapecity-software/spread-sheets-designer/dist/gc.spread.sheets.designer.all.min.js"></script>
-<script src="./report.js?v=20261204-designer-range"></script>
+<script src="./report.js?v=20261223-export-excel"></script>
 </body>
 </html>

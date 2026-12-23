@@ -9,6 +9,7 @@
   const spread = designer.getWorkbook();
   window.spread = spread;
   const button = document.getElementById('generateReport');
+  const exportButton = document.getElementById('exportExcel');
   const rowInput = document.getElementById('rowCount');
   const status = document.getElementById('reportStatus');
   const pending = new Map();
@@ -161,6 +162,7 @@
     clearTimeout(autoTimer);
     busy = true;
     button.disabled = rowInput.disabled = true;
+    exportButton.disabled = true;
     document.body.classList.add('calculating');
     const started = performance.now();
     let streamStarted = false, success = false;
@@ -232,6 +234,7 @@
     } finally {
       busy = false;
       button.disabled = failedSession;
+      exportButton.disabled = !calculated || failedSession;
       rowInput.disabled = calculated || failedSession;
       document.body.classList.remove('calculating');
       if (success) scheduleCalculation();
@@ -288,6 +291,32 @@
     return true;
   }});
 
+  exportButton.onclick = async () => {
+    if (!calculated || busy || editorTarget || failedSession) return;
+    if (!spread.getActiveSheet().endEdit()) return;
+    try {
+      if (!await calculate()) return;
+      busy = true;
+      button.disabled = exportButton.disabled = true;
+      await new Promise((resolve, reject) => spread.export(blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = '仓储账单-' + rows + '行.xlsx';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        resolve();
+      }, reject, {fileType: S.FileType.excel, includeBindingSource: true}));
+    } catch (error) { reportError(error); }
+    finally {
+      busy = false;
+      button.disabled = failedSession;
+      exportButton.disabled = !calculated || failedSession;
+      scheduleCalculation();
+    }
+  };
   button.onclick = () => calculate().catch(reportError);
   document.getElementById('templatePage').onclick = () => { location.href = './template.html'; };
   window.addEventListener('resize', () => spread.refresh());
